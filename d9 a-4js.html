@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debugging Task</title>
+</head>
+<body>
+  <p id="message">Original Message</p>
+  <button id="textButton">Change Text</button>
+  <br><br>
+  <div id="box" style="width: 100px; height: 100px; background-color: lightgray;"></div>
+  <button id="colorButton">Change Background</button>
+
+  <script>
+    // JavaScript code with bugs
+    // const para = document.querySelector('#massage'); // Incorrect id
+    const para = document.querySelector('#message'); // correct id
+    //  const textButton = document.getElementByTagName('textButton'); // Incorrect method
+    const textButton = document.getElementById('textButton'); // correct method
+    // textButton.addClickEventListener(() => { // Incorrect method name
+    //   para.contentText = 'New Message'; // Incorrect property
+    // });
+     textButton.addEventListener('click',() => { // correct method name
+      para.textContent = 'New Message'; // correct property
+    });
+
+    const box = document.getElementById('box');
+    const colorButton = document.getElementById('colorButton');
+    colorButton.addEventListener('click', () => {
+    //   box.styl.backgroundColor = 'blue'; // Typo in 'style'
+     box.style.backgroundColor = 'blue'; // corrected spelling of typo style
+    });
+  </script>
+</body>
+</html>
+
