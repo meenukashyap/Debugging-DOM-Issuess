@@ -1,0 +1,44 @@
+<html>
+    <head>
+        <title></title>
+        <style>
+            ul li{
+                list-style: none;
+            }
+            .even{
+             font-weight:bold;
+             color:blue;
+            }
+            .odd
+            {
+font-style:italic;
+color:red;
+            }
+        </style>
+    </head>
+    <body>
+        <ul id="ul-list">
+            <li class="odd">Item1</li>
+            <li class="even">Item2</li>
+            <li class="odd">Item3</li>
+        </ul>
+        <button id="buttonclick">Add Item</button>
+    </body>
+    <script>
+        let items=document.querySelector("#ul-list")
+        let btn=document.querySelector("#buttonclick")
+        btn.addEventListener('click',()=>{
+            const itemcount=items.children.length+1
+            const additem=document.createElement('li')
+            additem.textContent=`Item${itemcount}`;
+            if(itemcount%2==0)
+        {
+            additem.classList.add("even")
+        }
+        else{
+            additem.classList.add("odd")
+        }
+            items.appendChild(additem)
+        })
+        </script>
+</html>
